@@ -2,6 +2,11 @@ module github.com/kordar/transfer-starter/fx/v2
 
 go 1.25.0
 
+replace (
+	github.com/kordar/gotransfer => ../../../packages/gotransfer
+	github.com/kordar/gotransfer-redis => ../../../packages/gotransfer-redis
+)
+
 require (
 	github.com/gin-gonic/gin v1.12.0
 	github.com/kordar/ginsys v0.2.10
@@ -10,6 +15,7 @@ require (
 	github.com/kordar/goframework-upload v0.0.2
 	github.com/kordar/goframework_resp v0.0.2
 	github.com/kordar/gotransfer v0.0.1
+	github.com/kordar/gotransfer-redis v0.0.0-00010101000000-000000000000
 	github.com/kordar/goupload v0.0.12
 	github.com/kordar/goupload_local v0.0.6
 	github.com/redis/go-redis/v9 v9.21.0

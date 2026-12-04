@@ -15,7 +15,7 @@
 | GET/POST | `/transfer/upload/status` | 查询进度 |
 | GET/POST | `/transfer/download` | 下载（支持 Range） |
 
-请求体使用 `storage` 字段（bucketId 或 upload 实例名，如 `"1"` / `"sys"`）。
+请求体使用 `storage` 字段（bucketId 或 upload 实例名，如 `"1"` / `"file"`）。
 
 ## Fx 接入
 
@@ -35,5 +35,5 @@ fx.Provide(
 
 ## 存储解析器
 
-- `resolver/upload_starter.go` — `storage: "sys"` 等 upload-starter 实例
+- `resolver/upload_starter.go` — `storage: "file"` 等 upload-starter 实例（`sys` 为扩展备用）
 - 应用层可追加 `BucketStorageResolver` 等自定义解析器到 `group:"transfer-storage-resolvers"`

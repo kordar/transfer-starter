@@ -5,11 +5,11 @@ import (
 	"log/slog"
 
 	"github.com/gin-gonic/gin"
-	gocfgmodulefx "github.com/kordar/gocfg-load-module/fx/v2"
 	ginsysstarterfx "github.com/kordar/ginsys-starter/fx/v2"
+	gocfgmodulefx "github.com/kordar/gocfg-load-module/fx/v2"
+	redissession "github.com/kordar/gotransfer-redis"
 	"github.com/kordar/gotransfer/resolver"
 	"github.com/kordar/gotransfer/service"
-	"github.com/kordar/gotransfer/session"
 	"github.com/redis/go-redis/v9"
 	"github.com/spf13/cast"
 	"go.uber.org/fx"
@@ -107,13 +107,13 @@ type transferServiceParams struct {
 
 func provideChunkTransferService(p transferServiceParams) service.ChunkTransferService {
 	chain := resolver.NewChain(p.Resolvers.Resolvers...)
-	storeOpts := make([]session.RedisStoreOption, 0, 1)
+	storeOpts := make([]redissession.RedisStoreOption, 0, 1)
 	if p.Config.RedisKeyPrefix != "" {
-		storeOpts = append(storeOpts, session.WithRedisKeyPrefix(p.Config.RedisKeyPrefix))
+		storeOpts = append(storeOpts, redissession.WithRedisKeyPrefix(p.Config.RedisKeyPrefix))
 	}
 	return service.NewChunkTransferService(service.Config{
 		Resolver:     chain,
-		SessionStore: session.NewStore(p.Redis, storeOpts...),
+		SessionStore: redissession.NewStore(p.Redis, storeOpts...),
 	})
 }
 

@@ -1,6 +1,6 @@
 # Transfer API
 
-前后端统一的传输契约。`storage` 为存储标识：bucket 场景传数字 ID（如 `"1"`），upload-starter 场景传实例名（如 `"sys"`）。
+前后端统一的传输契约。`storage` 为存储标识：bucket 场景传数字 ID（如 `"1"`），upload-starter 场景传实例名（如默认 `"file"`，扩展 `"sys"`）。
 
 ## 整文件上传
 
