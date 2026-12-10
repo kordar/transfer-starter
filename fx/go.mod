@@ -4,8 +4,8 @@ go 1.25.0
 
 require (
 	github.com/gin-gonic/gin v1.12.0
-	github.com/kordar/ginsys v0.2.11
-	github.com/kordar/ginsys-starter/fx/v2 v2.0.2
+	github.com/kordar/ginsys v0.2.12
+	github.com/kordar/ginsys-starter/fx/v2 v2.0.4
 	github.com/kordar/gocfg-load-module/fx/v2 v2.0.0
 	github.com/kordar/goframework-upload v0.0.2
 	github.com/kordar/goframework_resp v0.0.2
@@ -44,7 +44,7 @@ require (
 	github.com/kordar/gormext v0.0.3 // indirect
 	github.com/kordar/gotrans v0.2.0 // indirect
 	github.com/kordar/goutil v1.1.1 // indirect
-	github.com/kordar/govalidator v0.1.2 // indirect
+	github.com/kordar/govalidator v0.1.3 // indirect
 	github.com/leodido/go-urn v1.4.0 // indirect
 	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
